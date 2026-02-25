@@ -1,13 +1,11 @@
 langgraph
-langchain-google-genai
+langchain-openai
 tavily-python
 firecrawl-py
 supabase
 pydantic
 python-dotenv
 langchain-core
-langchain-core
-google-generativeai
 fastapi
 uvicorn
 websockets
