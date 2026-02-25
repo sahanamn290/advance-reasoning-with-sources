@@ -1,12 +1,10 @@
 import React, { useState, useEffect, useRef, memo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Search, Bot, FileText, CheckCircle, Loader2, Sparkles, Activity, Terminal, ExternalLink, ChevronRight, Cpu, BrainCircuit, LogOut } from 'lucide-react';
+import { Search, Bot, FileText, CheckCircle, Loader2, Sparkles, Activity, Terminal, ExternalLink, ChevronRight, Cpu, BrainCircuit } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { useNavigate } from 'react-router-dom';
-import { supabase } from '../utils/supabase';
 
 const WEBSOCKET_URL = import.meta.env.PROD
     ? "wss://advance-reasoning-with-sources.onrender.com/ws"
@@ -63,23 +61,9 @@ export default function Home() {
     const [report, setReport] = useState(null);
     const [sources, setSources] = useState([]);
     const [connectionStatus, setConnectionStatus] = useState('disconnected');
-    const [user, setUser] = useState(null);
 
     const ws = useRef(null);
     const logsEndRef = useRef(null);
-    const navigate = useNavigate();
-
-    useEffect(() => {
-        const checkUser = async () => {
-            const { data: { session } } = await supabase.auth.getSession();
-            if (!session) {
-                navigate('/auth');
-            } else {
-                setUser(session.user);
-            }
-        };
-        checkUser();
-    }, [navigate]);
 
     // Auto-scroll logs
     useEffect(() => {
@@ -87,11 +71,6 @@ export default function Home() {
             logsEndRef.current.scrollIntoView({ behavior: 'smooth' });
         }
     }, [logs.length]);
-
-    const handleLogout = async () => {
-        await supabase.auth.signOut();
-        navigate('/auth');
-    };
 
     const startResearch = () => {
         if (!topic.trim()) return;
@@ -168,8 +147,6 @@ export default function Home() {
         setLogs(prev => [...prev, { type, message, node, timestamp: new Date().toLocaleTimeString() }]);
     };
 
-    if (!user) return null; // Or a loading spinner
-
     return (
         <div className="min-h-screen bg-[#050505] text-slate-200 font-sans selection:bg-indigo-500/30 overflow-x-hidden w-full relative">
 
@@ -201,13 +178,6 @@ export default function Home() {
                             </span>
                         </div>
 
-                        <button
-                            onClick={handleLogout}
-                            className="p-2 hover:bg-white/5 rounded-full text-slate-400 hover:text-white transition-colors"
-                            title="Sign Out"
-                        >
-                            <LogOut className="w-4 h-4" />
-                        </button>
                     </div>
                 </div>
             </header>
@@ -229,7 +199,7 @@ export default function Home() {
                                 <div className="px-4 py-1.5 rounded-full flex items-center gap-2">
                                     <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                                     <span className="text-xs font-medium text-slate-300">
-                                        Powered by Gemini 2.5 & Tavily
+                                        Powered by GLM-4.5 & Tavily
                                     </span>
                                 </div>
                             </div>

@@ -1,6 +1,6 @@
 import os
 from typing import Dict, Any, List
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.messages import SystemMessage, HumanMessage
 from dotenv import load_dotenv
@@ -11,11 +11,11 @@ from tools import ToolManager
 load_dotenv()
 
 # Initialize LLM
-# Using available model from user environment (1.5-flash is 404)
-llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash-lite", 
-    temperature=0,
-    google_api_key=os.getenv("GOOGLE_API_KEY")
+llm = ChatOpenAI(
+    model="z-ai/glm-4.5-air:free",
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    temperature=0
 )
 
 tools = ToolManager()
