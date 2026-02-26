@@ -1,5 +1,5 @@
 langgraph
-langchain-openrouter
+langchain-openai
 tavily-python
 firecrawl-py
 supabase

@@ -47,8 +47,14 @@ async def websocket_endpoint(websocket: WebSocket):
         # Stream the graph execution
         final_report = "No report generated."
         
+        # Use stream with debug or just manual logs if we want "Started"
+        # Since we don't have easy "Started" events in workflow.stream without more complex setup,
+        # we will use workflow.stream and just be aware it emits after each node.
+        # However, we can use a wrapper or just trust the new logs in agents.py.
+
         for event in workflow.stream(initial_state):
             for node_name, state_update in event.items():
+                print(f"Node finished: {node_name}")
                 
                 # Capture final report if present in update
                 if "final_report" in state_update and state_update["final_report"]:
@@ -58,7 +64,7 @@ async def websocket_endpoint(websocket: WebSocket):
                 response = {
                     "type": "update",
                     "node": node_name,
-                    "status": f"Finished {node_name}",
+                    "status": f"Completed {node_name}",
                     "logs": state_update.get("logs", []),
                     "sources": [d['source'] for d in state_update.get("research_data", [])] if "research_data" in state_update else [],
                     "plan": [p.query for p in state_update.get("plan", [])] if "plan" in state_update else None,
